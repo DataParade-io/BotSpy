@@ -80,7 +80,33 @@ aws logs filter-log-events --region us-east-1 \
 ```
 
 For an end-to-end smoke test, start with a synthetic session on each
-machine and compare the result with the local exports. A dashboard
+machine and compare the result with the local exports. You can generate a
+small OTLP test file without installing an unreleased BotSpy build:
+
+```sh
+.venv/bin/python - desk <<'PY'
+import sys
+from pathlib import Path
+from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import ExportLogsServiceRequest
+
+machine = sys.argv[1]
+batch = ExportLogsServiceRequest()
+scope = batch.resource_logs.add().scope_logs.add()
+scope.scope.name = "botspy.history"
+record = scope.log_records.add()
+record.body.string_value = "Synthetic upload from " + machine
+for key, value in (
+    ("gen_ai.conversation.id", "synthetic-" + machine),
+    ("gen_ai.agent.name", "codex"),
+):
+    record.attributes.add(key=key).value.string_value = value
+with Path("sample.pb").open("xb") as output:
+    output.write(batch.SerializeToString())
+PY
+```
+
+Run the upload command with `sample.pb`, then repeat from the second
+machine with its own label. A dashboard
 timestamp is the CloudWatch log timestamp, which may reflect upload
 time for a historical snapshot. The original event times stay in the
 archive body. The uploader records observation time only when the log
