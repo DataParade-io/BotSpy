@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "491100f2-8746-4011-9bfc-7a72c98092f5",
+  "issue_id": "BOTSPY-a3654112-c7eb-444c-833d-f7cdaade8de5",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T16:02:42.685Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Explain BotSpy backfill, gateway capture, and OTel interoperability",
+    "description": "As a developer choosing how to observe personal coding agents, I want to understand when to use BotSpy on its own, when a live gateway or hook is sufficient, and when to combine them.\n\nPlan:\n\n1. Add a short explanation near the top of the README. BotSpy reads persisted session history on demand or on a schedule and runs outside the model request path. A gateway sees the calls routed through it and can provide live latency, usage, and cost. Hooks can capture richer session detail where supported.\n2. Add a documentation comparison for three cases: backfill a session captured before telemetry was enabled; keep routine collection outside the model request path; use BotSpy alongside live telemetry to recover missing history. Explain that a collection or upload outage can delay backfill independently of the running agent, and that after-the-fact collection can recover only data the source retained. Avoid benchmark or guaranteed performance claims.\n3. Describe OTLP compatibility by signal. Show which backends can receive the shipped binary OTLP log export. Explain that Langfuse accepts OTLP traces and would require a separate evidence-based span mapping for BotSpy backfill. Verify the actual released or branch capabilities and link to vendor documentation before publishing. Distinguish an export file from a built-in network uploader.\n4. Include a synthetic example and a diagram of the model request path and the separate transcript-to-backend path. Keep deployment and span implementation outside this writing task.\n\n```gherkin\nFeature: Explain when to choose BotSpy for agent telemetry\n  Scenario: An agent session predates telemetry setup\n    Given a session whose persisted history is still available\n    When a reader follows the BotSpy backfill example\n    Then they can identify which history BotSpy can recover and where it can be exported\n  Scenario: A team already uses a model gateway\n    Given a team comparing live capture with scheduled history imports\n    When they read the comparison\n    Then they can distinguish request-path dependencies, capture timing, and coverage limits\n  Scenario: A reader wants to use Langfuse\n    Given BotSpy exports OTLP logs and Langfuse accepts OTLP traces\n    When the reader checks the compatibility example\n    Then they can identify working destinations for the current output and the separate span work needed for Langfuse\n```",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+    "labels": []
+  }
+}
