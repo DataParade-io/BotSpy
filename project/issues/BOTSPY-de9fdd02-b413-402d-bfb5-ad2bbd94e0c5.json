@@ -3,16 +3,29 @@
   "title": "Implement BotSpy login and an authenticated CloudWatch upload endpoint",
   "description": "Reuse Papyrus's cli-login library for sign-in and token refresh. Add a serverless deployment using an invite-only public Cognito client, JWT-authorized API Gateway, and a bounded OTLP relay to the shared log group. Derive the log stream from verified user identity and a machine label. Test the CLI, relay and AWS template without AWS user credentials. Use synthetic records for any live smoke test.",
   "type": "task",
-  "status": "open",
+  "status": "in_progress",
   "priority": 2,
   "assignee": null,
   "creator": null,
   "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
   "labels": [],
-  "dependencies": [],
-  "comments": [],
+  "dependencies": [
+    {
+      "target": "BOTSPY-8203746a-292b-4d96-b273-7c5f41ac1d60",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [
+    {
+      "id": "332f7317-cb92-4dac-bb07-4fa1b4bcd8e8",
+      "author": "example-user",
+      "text": "Pushed feat/botspy-cloud-login. CDK synthesis and nine automated Python/CDK tests passed. The us-east-1 development stack verified OAuth PKCE, an unsigned HTTP 401, authenticated writes to two machine streams, session refresh and revocation. The temporary test identity was removed. GitHub returned HTTP 500 when opening the pull request. First real enrollment and repository CI are pending.",
+      "created_at": "2026-12-10T17:14:29.477493Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-10T17:01:41.912944Z",
-  "updated_at": "2026-12-10T17:01:41.912979Z",
+  "updated_at": "2026-12-10T17:14:29.477990Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
