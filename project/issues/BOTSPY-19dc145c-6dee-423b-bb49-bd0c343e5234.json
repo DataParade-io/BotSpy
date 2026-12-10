@@ -1,0 +1,29 @@
+{
+  "id": "BOTSPY-19dc145c-6dee-423b-bb49-bd0c343e5234",
+  "title": "Implement fixture mapping and independent OTLP validation",
+  "description": "Complete the behavior described by the parent epic against its reviewed specification. Record the validation evidence in Kanbus.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-997440e4-ef5b-450c-9cb7-323fb65d8d1e",
+  "labels": [],
+  "dependencies": [
+    {
+      "target": "BOTSPY-116ede16-d985-43e1-856a-4201839ad089",
+      "type": "blocked-by"
+    },
+    {
+      "target": "BOTSPY-c5f97583-c08d-42d8-98d8-0c913a5bfe8d",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-10T15:20:05.373128Z",
+  "updated_at": "2026-12-10T15:20:05.427564Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

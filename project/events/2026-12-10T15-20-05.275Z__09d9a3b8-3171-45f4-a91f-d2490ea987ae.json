@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "09d9a3b8-3171-45f4-a91f-d2490ea987ae",
+  "issue_id": "BOTSPY-ea7d4dea-9123-4f19-98c2-15d09aed406a",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:20:05.275Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Specify representation and preservation scenarios",
+    "description": "Write the specification for the parent epic and review its examples before implementation. Apply the initiative's research requirements to any proposed custom semantics.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-c5f97583-c08d-42d8-98d8-0c913a5bfe8d",
+    "labels": []
+  }
+}

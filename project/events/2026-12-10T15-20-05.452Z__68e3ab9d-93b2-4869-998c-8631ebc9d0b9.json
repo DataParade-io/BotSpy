@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "68e3ab9d-93b2-4869-998c-8631ebc9d0b9",
+  "issue_id": "BOTSPY-15821fd0-8b52-4478-bb18-e746c33f8181",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:20:05.452Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Specify SQLite migration and query parity scenarios",
+    "description": "Write the specification for the parent epic and review its examples before implementation. Apply the initiative's research requirements to any proposed custom semantics.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-1ac1eb6e-ee5e-4317-a206-ef09c2196305",
+    "labels": []
+  }
+}

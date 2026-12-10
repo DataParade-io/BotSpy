@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "6adb95dc-2ce3-409e-999b-6917be87ea7c",
+  "issue_id": "BOTSPY-1ac1eb6e-ee5e-4317-a206-ef09c2196305",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:19:57.179Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Make OpenTelemetry records authoritative in SQLite",
+    "description": "Store standard OTel records as the source of truth. Rebuild session, text, and vector views from those records. Prove parity across all supported adapters and test migration on a copy of the legacy store, including deleted source transcripts. Define the migration and recovery procedure before cutover.\n\n```gherkin\nFeature: OTel-backed local store\n  Scenario: Migrate a session whose source is gone\n    Given a legacy database containing a session whose transcript is unavailable\n    When BotSpy migrates the database and rebuilds the session view and indexes\n    Then its history is recoverable from OTel records alone\n    And existing CLI and library queries return equivalent results\n  Scenario: Reimport unchanged history\n    Given a migrated store containing an agent session\n    When the same history is imported again\n    Then the session and its search results are not duplicated\n  Scenario: An interrupted migration can resume\n    Given a migration interrupted before cutover\n    When the migration is retried\n    Then the source database remains usable until a verified replacement is ready\n```",
+    "issue_type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+    "labels": []
+  }
+}

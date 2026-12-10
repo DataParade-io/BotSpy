@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "ba0e29d1-c260-486b-9c18-e19473d1ac02",
+  "issue_id": "BOTSPY-32c9c3a2-8c45-4b81-a73c-708c48cc74a1",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:20:05.581Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Implement one-agent native ingest and verify correlation and export",
+    "description": "Complete the behavior described by the parent epic against its reviewed specification. Record the validation evidence in Kanbus.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+    "labels": []
+  }
+}

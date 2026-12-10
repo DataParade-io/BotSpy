@@ -1,0 +1,29 @@
+{
+  "id": "BOTSPY-0124d116-ca04-44fb-8693-dc873281a54e",
+  "title": "Implement and verify OTel storage, projections, and migration",
+  "description": "Complete the behavior described by the parent epic against its reviewed specification. Record the validation evidence in Kanbus.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-1ac1eb6e-ee5e-4317-a206-ef09c2196305",
+  "labels": [],
+  "dependencies": [
+    {
+      "target": "BOTSPY-15821fd0-8b52-4478-bb18-e746c33f8181",
+      "type": "blocked-by"
+    },
+    {
+      "target": "BOTSPY-997440e4-ef5b-450c-9cb7-323fb65d8d1e",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-10T15:20:05.477422Z",
+  "updated_at": "2026-12-10T15:20:05.531795Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

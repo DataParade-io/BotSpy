@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "45336cbc-77eb-4f91-a1b6-dbd085a721f8",
+  "issue_id": "BOTSPY-32c9c3a2-8c45-4b81-a73c-708c48cc74a1",
+  "event_type": "dependency_added",
+  "occurred_at": "2026-12-10T15:20:05.633Z",
+  "actor_id": "example-user",
+  "payload": {
+    "dependency_type": "blocked-by",
+    "target_id": "BOTSPY-1ac1eb6e-ee5e-4317-a206-ef09c2196305"
+  }
+}

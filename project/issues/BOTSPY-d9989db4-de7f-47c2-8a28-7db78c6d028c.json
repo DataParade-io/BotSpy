@@ -1,0 +1,28 @@
+{
+  "id": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+  "title": "Make OpenTelemetry BotSpy's canonical record model",
+  "description": "As a BotSpy user, I want existing agent history and native OpenTelemetry data in one local store, so I can recover the history BotSpy preserves today and use standard OTel tools.\n\nUse standard OpenTelemetry records as the authoritative data in SQLite. Session views and search indexes are rebuildable projections. Preserve everything BotSpy currently retains, including opaque payloads, provenance, source order, and unknown values. Keep the CLI and library behavior as the compatibility target.\n\nStart with zero BotSpy-specific fields. Before introducing a custom field, event name, payload schema, or database field that carries facts absent from the OTel records, research the exact meaning against the OTel data model, general and GenAI semantic conventions, and relevant Collector or vendor conventions. Record the checked sources and versions. Test the existing representations, including preserving native properties in a standard structured LogRecord body. Propose custom semantics only when a concrete behavior cannot be met otherwise. Include the failing fixture and the smallest proposed addition in the reviewed spec before implementing it. No extension to OTLP itself is planned.\n\nMilestones: specify the mapping; prove lossless OTLP round trips; migrate the SQLite store; ingest native OTLP and verify overlap.\n\n```gherkin\nFeature: OpenTelemetry-backed agent history\n  Scenario: Rebuild the local history from standard telemetry\n    Given agent history and native telemetry stored as standard OTel records\n    When BotSpy rebuilds session views and search indexes from those records alone\n    Then the existing supported history and search behaviors remain available\n    And every fact BotSpy previously preserved remains recoverable\n```",
+  "type": "initiative",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "f3cd35a6-b4f8-4187-8a97-f5c36a1ade43",
+      "author": "example-user",
+      "text": "Filed the agreed four milestones with Given/When/Then acceptance scenarios and separate specification and delivery tasks. The mapping and fixture round trip establish whether any custom convention is necessary before the database migration.",
+      "created_at": "2026-12-10T15:20:10.015811Z",
+      "comment_type": "default"
+    }
+  ],
+  "created_at": "2026-12-10T15:19:31.796584Z",
+  "updated_at": "2026-12-10T15:20:10.016035Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

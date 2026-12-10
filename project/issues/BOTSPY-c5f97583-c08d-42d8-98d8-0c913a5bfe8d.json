@@ -1,0 +1,20 @@
+{
+  "id": "BOTSPY-c5f97583-c08d-42d8-98d8-0c913a5bfe8d",
+  "title": "Specify the BotSpy-to-OpenTelemetry mapping",
+  "description": "Inventory the current schema and executable specs. Record exact meaning, chosen OTel representation, authoritative reference and version, and a preservation check for each field. Pin a GenAI conventions snapshot. Check value semantics as well as names, especially conversation identifiers, model roles and token aggregation scope. Apply the initiative's evidence requirements to every apparent gap.\n\n```gherkin\nFeature: Standards-based telemetry mapping\n  Scenario: Map a field with a matching OTel convention\n    Given a stored agent fact with a matching published OTel convention\n    When the mapping is specified\n    Then it uses the published representation and cites its version\n  Scenario: A candidate custom field needs evidence\n    Given a fact whose exact meaning has no identified OTel convention\n    When the mapping is reviewed\n    Then it records the conventions checked and tests a native-value representation\n    And any proposed custom semantics cite a fixture and a behavior the existing representations cannot satisfy\n```",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-10T15:19:57.129551Z",
+  "updated_at": "2026-12-10T15:19:57.129597Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "19d08f47-6ffb-4dee-9f01-a0e3334171b9",
+  "issue_id": "BOTSPY-6ceb96af-8f2d-4169-bdf0-aba9da93a87a",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:20:05.557Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Specify native OTLP ingest and overlap scenarios",
+    "description": "Write the specification for the parent epic and review its examples before implementation. Apply the initiative's research requirements to any proposed custom semantics.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+    "labels": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "0b0aca70-f90c-4ba3-87a7-73620f2c870c",
+  "issue_id": "BOTSPY-116ede16-d985-43e1-856a-4201839ad089",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T15:20:05.349Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Write executable OTLP round-trip fixture specifications",
+    "description": "Write the specification for the parent epic and review its examples before implementation. Apply the initiative's research requirements to any proposed custom semantics.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-997440e4-ef5b-450c-9cb7-323fb65d8d1e",
+    "labels": []
+  }
+}

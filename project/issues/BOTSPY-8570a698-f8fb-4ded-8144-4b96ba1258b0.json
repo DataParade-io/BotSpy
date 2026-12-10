@@ -1,0 +1,25 @@
+{
+  "id": "BOTSPY-8570a698-f8fb-4ded-8144-4b96ba1258b0",
+  "title": "Complete and review the mappings against the pinned OTel conventions",
+  "description": "Complete the behavior described by the parent epic against its reviewed specification. Record the validation evidence in Kanbus.",
+  "type": "task",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-c5f97583-c08d-42d8-98d8-0c913a5bfe8d",
+  "labels": [],
+  "dependencies": [
+    {
+      "target": "BOTSPY-ea7d4dea-9123-4f19-98c2-15d09aed406a",
+      "type": "blocked-by"
+    }
+  ],
+  "comments": [],
+  "created_at": "2026-12-10T15:20:05.299326Z",
+  "updated_at": "2026-12-10T15:20:05.325889Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

@@ -1,0 +1,20 @@
+{
+  "id": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+  "title": "Ingest native OTLP and reconcile overlapping history",
+  "description": "Start with one agent that supports native OTLP capture. Compare supported native signals against the same synthetic session's history import. Preserve native resource, scope and trace context. Document evidence for matching and which observations contribute to counts. Validate standard OTLP export independently.\n\n```gherkin\nFeature: Native telemetry and reconstructed history\n  Scenario: Imported and native records describe the same activity\n    Given native telemetry and transcript evidence with a verified match\n    When BotSpy ingests both sources\n    Then the native trace context is preserved\n    And the matched tool calls and token usage are counted once\n  Scenario: Evidence does not establish a match\n    Given native telemetry and transcript evidence without a reliable matching identity\n    When BotSpy ingests both sources\n    Then the records remain distinct\n  Scenario: A standard consumer reads the result\n    Given native and reconstructed records in the local store\n    When BotSpy exports them in standard OTLP\n    Then an independent OTel consumer accepts the export\n```",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-10T15:19:57.202623Z",
+  "updated_at": "2026-12-10T15:19:57.202648Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}

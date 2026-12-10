@@ -1,0 +1,20 @@
+{
+  "id": "BOTSPY-997440e4-ef5b-450c-9cb7-323fb65d8d1e",
+  "title": "Prove lossless OTLP round trips on difficult histories",
+  "description": "Use synthetic fixtures. Test standard OTLP encoding with an independent decoder and compare the reconstructed session view against current BotSpy behavior. Cover provider-specific or opaque values, IDs and provenance, missing values, and untimed source order. Use spans only when the source supports their timing and relationships.\n\n```gherkin\nFeature: Lossless OTLP round trip\n  Scenario: Recover the order of an untimed transcript\n    Given a Cursor transcript with three untimed messages\n    When the records are encoded, independently decoded, and rebuilt\n    Then the messages are in source order and their event timestamps remain absent\n  Scenario: Recover a fork with compaction history\n    Given a Codex fork at exclusive ordinal 511 and a chain of compaction windows\n    When the records make a round trip through standard OTLP\n    Then the rebuilt session retains the exact fork boundary and compaction chain\n  Scenario: Recover a partial history\n    Given a partial history containing provenance and a native opaque value\n    When BotSpy rebuilds the history from decoded OTLP records\n    Then the partial-history reason, source locator and opaque value survive\n```",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-12-10T15:19:57.155642Z",
+  "updated_at": "2026-12-10T15:19:57.155658Z",
+  "closed_at": null,
+  "right_now_summary": null,
+  "right_now_updated_at": null,
+  "custom": {}
+}
