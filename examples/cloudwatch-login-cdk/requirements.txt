@@ -1,0 +1,3 @@
+cli-login==0.4.1; sys_platform != "linux"
+cli-login[linux]==0.4.1; sys_platform == "linux"
+opentelemetry-proto==1.46.1

@@ -79,3 +79,8 @@
     include_str!("../../features/cli/privacy_audit.feature"),
     "\n```\n"
 )]
+
+/// Browser login and authenticated cloud upload.
+pub mod cloud_login {
+    #![doc = include_str!("../../features/cli/85_cloud_login.feature")]
+}

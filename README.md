@@ -45,6 +45,11 @@ files read-only and shows you the results.
   `stats` — a thin shell over the library; every verb is one library
   call plus rendering. `otlp-import` and `otlp-export` exchange binary
   OpenTelemetry logs through local files.
+- **Optional CloudWatch uploads.** Sign in with `botspy login` and send
+  selected OpenTelemetry exports with `botspy otlp-upload`. Teammates
+  can share one CloudWatch destination without individual AWS accounts.
+  See the [BotSpy cloud login example](examples/cloudwatch-login-cdk/README.md)
+  for setup and upload instructions.
 - **Sensitive-data visibility.** BotSpy never hides where session
   content lives. Every architecture diagram marks the sensitive places,
   and [`docs/sensitive-data.md`](https://github.com/DataParade-io/BotSpy/blob/develop/docs/sensitive-data.md)
