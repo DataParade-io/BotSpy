@@ -32,13 +32,13 @@ protobuf handling, and partial rejection paths with synthetic data.
 ## Deploy
 
 Choose an AWS profile and region. Check the target account before
-deploying. Use CDK bootstrap once per account and region if needed.
+deploying. This stack uses the current AWS identity and needs no CDK
+bootstrap resources.
 
 ```sh
 export AWS_PROFILE=your-deployment-profile
 export AWS_DEFAULT_REGION=us-east-1
 aws sts get-caller-identity
-npx cdk bootstrap
 npx cdk diff -c machines=desk,laptop
 npx cdk deploy -c machines=desk,laptop
 ```
