@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "b210b6d6-63db-4e66-8ef8-7c744b2e9da7",
+  "issue_id": "BOTSPY-de9fdd02-b413-402d-bfb5-ad2bbd94e0c5",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T17:01:41.912Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Implement BotSpy login and an authenticated CloudWatch upload endpoint",
+    "description": "Reuse Papyrus's cli-login library for sign-in and token refresh. Add a serverless deployment using an invite-only public Cognito client, JWT-authorized API Gateway, and a bounded OTLP relay to the shared log group. Derive the log stream from verified user identity and a machine label. Test the CLI, relay and AWS template without AWS user credentials. Use synthetic records for any live smoke test.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+    "labels": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "e380ee36-6687-4f00-9523-ebe81b37c5a3",
+  "issue_id": "BOTSPY-8203746a-292b-4d96-b273-7c5f41ac1d60",
+  "event_type": "issue_created",
+  "occurred_at": "2026-12-10T17:01:41.878Z",
+  "actor_id": "example-user",
+  "payload": {
+    "title": "Specify BotSpy browser sign-in and authenticated OTLP upload",
+    "description": "Specify a Papyrus-style login using the shared cli-login library. Require secure credential storage, explicit upload authorization, signed-in user attribution, and no AWS login for users. Specify authenticated and unauthenticated behavior of a serverless upload endpoint.",
+    "issue_type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
+    "labels": []
+  }
+}
