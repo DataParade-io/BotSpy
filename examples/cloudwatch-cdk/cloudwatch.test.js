@@ -40,7 +40,7 @@ test('two machines share one group and each writer can only put to its own strea
   assert.equal(widgets.length, 3);
   for (const { type, properties } of widgets) {
     assert.equal(type, 'log');
-    assert.match(properties.query, /^SOURCE '\/botspy\/Pilot'\n/);
+    assert.match(properties.query, /^SOURCE '\/botspy\/Pilot' \| /);
   }
   assert.match(resolved, /@logStream/);
   assert.match(resolved, /gen_ai/);

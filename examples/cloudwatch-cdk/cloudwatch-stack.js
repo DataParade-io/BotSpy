@@ -51,7 +51,7 @@ class CloudWatchStack extends Stack {
       type: 'log', x, y, width, height: 6,
       properties: {
         title, region: this.region, view,
-        query: `SOURCE '${group.logGroupName}'\n${lines.join('\n| ')}`,
+        query: `SOURCE '${group.logGroupName}' | ${lines.join('\n| ')}`,
       },
     });
     const dashboard = new CfnDashboard(this, 'Dashboard', {
