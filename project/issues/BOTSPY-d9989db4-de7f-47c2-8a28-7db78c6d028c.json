@@ -17,10 +17,17 @@
       "text": "Filed the agreed four milestones with Given/When/Then acceptance scenarios and separate specification and delivery tasks. The mapping and fixture round trip establish whether any custom convention is necessary before the database migration.",
       "created_at": "2026-12-10T15:20:10.015811Z",
       "comment_type": "default"
+    },
+    {
+      "id": "0ab2a550-d92b-474d-95e6-d23693aae9fc",
+      "author": "example-user",
+      "text": "Implementation is in https://github.com/DataParade-io/BotSpy/pull/55. The six targeted BDD scenarios, full BDD run, migration rollback test and independent protoc check passed. An isolated Claude Code run against a loopback mock model supplied real native log export and matching transcript evidence. The full suite surfaced a fixture placement issue; the SQL migration fixture was moved out of the generated corpus and checks are rerunning. Native token fields are retained, while combined token totals remain outside this change.",
+      "created_at": "2026-12-10T15:39:46.324414Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-12-10T15:19:31.796584Z",
-  "updated_at": "2026-12-10T15:20:10.016035Z",
+  "updated_at": "2026-12-10T15:39:46.324855Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,

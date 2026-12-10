@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "45660375-f3a5-4ac3-9ad4-038c79ad7e05",
+  "issue_id": "BOTSPY-d9989db4-de7f-47c2-8a28-7db78c6d028c",
+  "event_type": "comment_added",
+  "occurred_at": "2026-12-10T15:39:46.324Z",
+  "actor_id": "example-user",
+  "payload": {
+    "comment_id": "0ab2a550-d92b-474d-95e6-d23693aae9fc",
+    "comment_author": "example-user"
+  }
+}
