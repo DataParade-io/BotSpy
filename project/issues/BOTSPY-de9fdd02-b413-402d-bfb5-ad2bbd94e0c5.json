@@ -3,7 +3,7 @@
   "title": "Implement BotSpy login and an authenticated CloudWatch upload endpoint",
   "description": "Reuse Papyrus's cli-login library for sign-in and token refresh. Add a serverless deployment using an invite-only public Cognito client, JWT-authorized API Gateway, and a bounded OTLP relay to the shared log group. Derive the log stream from verified user identity and a machine label. Test the CLI, relay and AWS template without AWS user credentials. Use synthetic records for any live smoke test.",
   "type": "task",
-  "status": "in_progress",
+  "status": "closed",
   "priority": 2,
   "assignee": null,
   "creator": null,
@@ -36,11 +36,18 @@
       "text": "The CloudWatch guide is now in docs/cloudwatch.md and linked from the project README, documentation index, CLI reference, sensitive-data inventory, and CDK example. All seven new links and anchors were verified. The login and documentation are open for review in GitHub PR #57.",
       "created_at": "2026-12-10T17:20:26.384462Z",
       "comment_type": "default"
+    },
+    {
+      "id": "a60f6b01-a3f9-4b4b-9687-c490522fb744",
+      "author": "example-user",
+      "text": "PR #57 merged to develop. All required GitHub checks passed, as did 519 local BDD scenarios and a live compiled-CLI pilot without AWS credentials. The three CLI scenarios also passed on a native ARM musl container. The optional hosted ARM musl job was still running at merge. The temporary Cognito test account was removed.",
+      "created_at": "2026-12-10T18:29:41.571202Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-12-10T17:01:41.912944Z",
-  "updated_at": "2026-12-10T17:20:26.385032Z",
-  "closed_at": null,
+  "updated_at": "2026-12-10T18:29:41.583635Z",
+  "closed_at": "2026-12-10T18:29:41.583609Z",
   "right_now_summary": null,
   "right_now_updated_at": null,
   "custom": {}
