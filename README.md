@@ -45,6 +45,10 @@ files read-only and shows you the results.
   `stats` — a thin shell over the library; every verb is one library
   call plus rendering. `otlp-import` and `otlp-export` exchange binary
   OpenTelemetry logs through local files.
+- **Optional CloudWatch uploads.** Sign in with `botspy login` and send
+  selected OpenTelemetry exports with `botspy otlp-upload`. Teammates
+  can share one CloudWatch destination without individual AWS accounts.
+  See the [CloudWatch setup guide](docs/cloudwatch.md) to get started.
 - **Sensitive-data visibility.** BotSpy never hides where session
   content lives. Every architecture diagram marks the sensitive places,
   and [`docs/sensitive-data.md`](https://github.com/DataParade-io/BotSpy/blob/develop/docs/sensitive-data.md)
@@ -80,16 +84,17 @@ must be handled separately. See the
   <img src="https://raw.githubusercontent.com/DataParade-io/BotSpy/develop/docs/diagrams/containers.light.png" alt="C4 container diagram: CLI, agent files, snapshot copies, store, model cache">
 </picture>
 
-## Everything stays local
+## Local by default
 
 - Adapters are read-only by construction — the protocol has no surface
   for writing to a source.
 - Live SQLite databases are read through temporary snapshot copies.
   Read-only connections do not edit conversation records, but SQLite
   can create or update WAL shared-memory sidecars.
-- Normal CLI operations run locally without network calls or a server.
-  Terminal output, OTLP exports, and the store contain sensitive data;
-  piping or copying them to another service is your choice.
+- BotSpy reads and indexes session history locally. An explicit
+  `otlp-upload` command sends the selected OTLP file to your team's cloud
+  destination. Terminal output, OTLP exports, and the store can contain
+  sensitive data.
 - Semantic search uses quantized all-MiniLM-L6-v2 through ONNX on your
   CPU. The explicit [model setup step](#optional-semantic-search-setup)
   downloads its weights and tokenizer from Hugging Face and verifies

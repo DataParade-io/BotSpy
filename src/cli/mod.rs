@@ -15,6 +15,7 @@
 //! its `state_5.sqlite` threads index at `~/.codex`, not in `sessions/`;
 //! Cursor's adapter wants the KV store file, not the directory).
 
+mod cloud_login;
 mod otel_logs;
 mod privacy_audit;
 pub mod render;
@@ -159,6 +160,12 @@ pub enum Command {
     PrivacyAudit(privacy_audit::PrivacyAuditArgs),
     /// Mine every registered adapter into the local store (one-shot CDC).
     Import(ImportArgs),
+    /// Sign in to BotSpy Cloud in your browser.
+    Login(cloud_login::LoginArgs),
+    /// End your local BotSpy Cloud sign-in and revoke its renewal token.
+    Logout(cloud_login::LoginArgs),
+    /// Upload OTLP logs with your BotSpy sign-in.
+    OtlpUpload(cloud_login::UploadArgs),
     /// Import a native binary OTLP logs request into the local store.
     OtlpImport(otel_logs::OtlpImportArgs),
     /// Export standard binary OTLP logs.
@@ -366,6 +373,9 @@ fn execute(cli: Cli, scan_sink: Option<&mut dyn FnMut(&str)>) -> RunOutcome {
         Command::Scan(args) => scan::scan(args, scan_sink),
         Command::PrivacyAudit(args) => privacy_audit::run(args),
         Command::Import(args) => import(args),
+        Command::Login(args) => cloud_login::login(args, "login"),
+        Command::Logout(args) => cloud_login::login(args, "logout"),
+        Command::OtlpUpload(args) => cloud_login::upload(args),
         Command::OtlpImport(args) => otel_logs::import(args),
         Command::OtlpExport(args) => otel_logs::export(args),
         Command::Search(args) => search(args),

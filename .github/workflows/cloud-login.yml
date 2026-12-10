@@ -1,0 +1,37 @@
+name: BotSpy cloud login
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - 'src/cli/cloud_login.*'
+      - 'examples/cloudwatch-login-cdk/**'
+      - '.github/workflows/cloud-login.yml'
+  push:
+    branches: [develop, main]
+    paths:
+      - 'src/cli/cloud_login.*'
+      - 'examples/cloudwatch-login-cdk/**'
+      - '.github/workflows/cloud-login.yml'
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/cloudwatch-login-cdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: examples/cloudwatch-login-cdk/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - run: npm run synth -- -c domainPrefix=botspy-example -c logGroupName=/botspy/BotSpyCloudWatch
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
