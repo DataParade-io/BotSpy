@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "497cd238-e89e-43af-aca4-a6ad342d5689",
+  "issue_id": "BOTSPY-c5f97583-c08d-42d8-98d8-0c913a5bfe8d",
+  "event_type": "state_transition",
+  "occurred_at": "2026-12-10T15:24:30.218Z",
+  "actor_id": "example-user",
+  "payload": {
+    "from_status": "open",
+    "to_status": "in_progress"
+  }
+}
