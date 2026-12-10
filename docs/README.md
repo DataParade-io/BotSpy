@@ -19,6 +19,7 @@ path BotSpy reads, copies, or writes.
 | --- | --- |
 | [`architecture.md`](architecture.md) | The C4 views (context, containers, components) and the top-level data flow, from agent files to query results. |
 | [`cli.md`](cli.md) | The `botspy` command: every verb, flag, output mode, and exit code. |
+| [CloudWatch setup](cloudwatch.md) | Sign in and upload OpenTelemetry exports, or deploy a shared destination for a team. |
 | [`store.md`](store.md) | The local store: where it lives, its tables, ingest, and incremental refresh. |
 | [`search.md`](search.md) | Text search, semantic search, hybrid search, the embedding model, and the one-time model download. |
 | [`sensitive-data.md`](sensitive-data.md) | The sensitive-data inventory: every exact path, in every category. |

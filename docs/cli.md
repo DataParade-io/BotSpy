@@ -218,6 +218,20 @@ botspy otlp-export ./one-session.pb --session synth-session --db ./history.db
 These commands operate on files. Native logs do not create transcript
 messages or modify existing session usage totals.
 
+### `login`, `otlp-upload`, and `logout`
+
+`botspy login --config FILE` opens your team's BotSpy sign-in page in
+your browser and saves a renewable session in your OS credential store.
+
+`botspy otlp-upload INPUT --config FILE --machine LABEL` sends one binary
+OTLP export. A machine label is 1–63 characters, starts with a lowercase
+letter or digit, and can also contain hyphens. The config must match the
+one used to sign in.
+
+`botspy logout --config FILE` removes the local session and reports if
+remote revocation could not be confirmed. See the [CloudWatch setup guide](cloudwatch.md)
+for prerequisites and a complete example.
+
 ### `search <query>`
 
 Search the local store, not the live adapters. Flags: `--db <path>`,

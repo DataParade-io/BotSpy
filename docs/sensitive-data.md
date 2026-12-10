@@ -89,6 +89,16 @@ Search query text also transits the local embedder at search time
 (semantic and hybrid modes). The embedder runs on your CPU and sends
 nothing over the network.
 
+### CloudWatch uploads
+
+`botspy otlp-export` writes a binary log archive to the file you specify.
+`botspy otlp-upload` sends the selected file to the team's configured
+endpoint and stores its records in the team's CloudWatch log group.
+The export can include prompts, code, tool output, and source metadata.
+Signing in stores a refresh token in the OS credential store. Dashboard
+access and log retention are managed by the team that runs the destination.
+[CloudWatch setup guide](cloudwatch.md).
+
 ### 5. Piped to a local scanner (the privacy example only)
 
 `cargo run --example privacy` is an optional example consumer, not part
