@@ -22,10 +22,17 @@
       "text": "Pushed feat/botspy-cloud-login. CDK synthesis and nine automated Python/CDK tests passed. The us-east-1 development stack verified OAuth PKCE, an unsigned HTTP 401, authenticated writes to two machine streams, session refresh and revocation. The temporary test identity was removed. GitHub returned HTTP 500 when opening the pull request. First real enrollment and repository CI are pending.",
       "created_at": "2026-12-10T17:14:29.477493Z",
       "comment_type": "default"
+    },
+    {
+      "id": "c0d1997c-02f8-4601-a2c7-ff62f485e9c6",
+      "author": "example-user",
+      "text": "Integrating the setup guide into the BotSpy docs index and CLI reference, with an uploader quickstart and the existing operator deployment steps.",
+      "created_at": "2026-12-10T17:18:20.407218Z",
+      "comment_type": "default"
     }
   ],
   "created_at": "2026-12-10T17:01:41.912944Z",
-  "updated_at": "2026-12-10T17:14:29.477990Z",
+  "updated_at": "2026-12-10T17:18:20.407707Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
