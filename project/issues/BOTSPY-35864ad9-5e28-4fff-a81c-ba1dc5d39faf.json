@@ -3,16 +3,24 @@
   "title": "Provide a tested CloudWatch CDK example for multi-machine BotSpy exports",
   "description": "Provide an AWS CDK example for BotSpy's opt-in cloud path. Provision one region-local CloudWatch Logs group, one stream and scoped writer policy per configured machine, and an on-demand dashboard over the same group. Document how to send the standard BotSpy OTLP protobuf export with SigV4, how to verify two machines, and how retention and query scans affect the cost of occasional use. Keep AWS dashboards and log storage managed and preserve local-only operation unless the operator uploads explicitly.\n\nFeature: Shared CloudWatch history\n  Scenario: Two machines export logs to one destination\n    Given a stack configured for two machines\n    When the template is synthesized\n    Then both streams belong to one group and each writer policy grants only its own stream\n    And the dashboard reads that group and can distinguish the two machines\n  Scenario: The example is deployed for occasional inspection\n    Given the default stack configuration\n    When the template is inspected\n    Then retention is finite and no compute resources are required to run the dashboard\n\nWrite executable CDK synthesis assertions before implementing the stack. Test the upload example locally with synthetic data and give a live verification procedure.",
   "type": "task",
-  "status": "open",
+  "status": "in_progress",
   "priority": 2,
   "assignee": null,
   "creator": null,
   "parent": "BOTSPY-187bcbb7-0426-443f-8b7f-689398e26796",
   "labels": [],
   "dependencies": [],
-  "comments": [],
+  "comments": [
+    {
+      "id": "adc91ea8-1e2b-44f5-8f72-b0a8c1d9289e",
+      "author": "example-user",
+      "text": "Implemented the example in https://github.com/DataParade-io/BotSpy/pull/56. CDK synthesis, three template assertions, five uploader tests, and the documented synthetic protobuf fixture passed locally. The example includes a two-machine AWS smoke procedure; live deployment is pending an AWS account and region.",
+      "created_at": "2026-12-10T16:24:05.745476Z",
+      "comment_type": "default"
+    }
+  ],
   "created_at": "2026-12-10T16:19:48.734957Z",
-  "updated_at": "2026-12-10T16:19:48.735045Z",
+  "updated_at": "2026-12-10T16:24:05.745705Z",
   "closed_at": null,
   "right_now_summary": null,
   "right_now_updated_at": null,
