@@ -141,7 +141,7 @@ fn verify_store(world: &mut BotSpyWorld) {
 fn legacy(world: &mut BotSpyWorld) {
     let dir = tempfile::tempdir().unwrap();
     let db = rusqlite::Connection::open(dir.path().join("store.db")).unwrap();
-    db.execute_batch(include_str!("../fixtures/legacy-store-v2.sql"))
+    db.execute_batch(include_str!("fixtures/legacy-store-v2.sql"))
         .unwrap();
     let mut header = Session {
         id: "synthetic-legacy".into(),
