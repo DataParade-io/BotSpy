@@ -529,6 +529,9 @@ cannot be placed on a week and are left out of the chart.
 
 The docs pages are the deep reference; this README stays the overview.
 
+- [CloudWatch CDK example](https://github.com/DataParade-io/BotSpy/tree/develop/examples/cloudwatch-cdk)
+  — the default example for opting into centralized cloud logs. It keeps
+  machine uploads in one AWS log group and uses a built-in dashboard.
 - [`docs/architecture.md`](https://github.com/DataParade-io/BotSpy/blob/develop/docs/architecture.md)
   — the C4 views and the end-to-end data flow
 - [`docs/cli.md`](https://github.com/DataParade-io/BotSpy/blob/develop/docs/cli.md)

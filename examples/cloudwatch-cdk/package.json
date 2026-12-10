@@ -1,0 +1,15 @@
+{
+  "name": "botspy-cloudwatch-example",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "synth": "cdk synth"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "^10.4.2"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1150.0"
+  }
+}
