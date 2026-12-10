@@ -3,7 +3,7 @@
 use super::{sqlite_error, Store, StoreError};
 use crate::{otel, Agent, KnownPart, Part};
 use opentelemetry_proto::tonic::logs::v1::LogRecord;
-use rusqlite::params;
+use rusqlite::{params, Transaction, TransactionBehavior};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 
@@ -22,9 +22,7 @@ impl Store {
     /// even when they may refer to the same activity.
     pub fn import_otlp_logs(&self, bytes: &[u8]) -> Result<NativeLogReport, StoreError> {
         let request = otel::decode_logs(bytes).map_err(|source| StoreError::History { source })?;
-        let tx = self
-            .conn
-            .unchecked_transaction()
+        let tx = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)
             .map_err(sqlite_error("begin OTLP import"))?;
         let mut records = 0;
         let mut matched_tool_results = 0;

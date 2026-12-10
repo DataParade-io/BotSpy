@@ -5,8 +5,8 @@ Pop open the conversation history of your coding agents.
 BotSpy reads the on-disk session histories of **Claude Code, Cursor,
 Codex, Grok Bot, and Antigravity** — locally, and read-only. One
 adapter per agent, one shared session view, one local SQLite store with
-full-text and semantic search. Everything stays on your machine: no
-server or telemetry. BotSpy does not edit conversation records. SQLite
+full-text and semantic search. BotSpy runs locally and can exchange
+OpenTelemetry logs through files. BotSpy does not edit conversation records. SQLite
 may create or update shared-memory sidecars while reading live databases.
 
 BotSpy is an MIT-licensed [DataParade-io project](https://github.com/DataParade-io/BotSpy),
@@ -87,8 +87,8 @@ must be handled separately. See the
 - Live SQLite databases are read through temporary snapshot copies.
   Read-only connections do not edit conversation records, but SQLite
   can create or update WAL shared-memory sidecars.
-- Normal CLI operations run locally without network calls, telemetry,
-  or a server. Terminal output and the store contain sensitive data;
+- Normal CLI operations run locally without network calls or a server.
+  Terminal output, OTLP exports, and the store contain sensitive data;
   piping or copying them to another service is your choice.
 - Semantic search uses quantized all-MiniLM-L6-v2 through ONNX on your
   CPU. The explicit [model setup step](#optional-semantic-search-setup)
