@@ -15,6 +15,7 @@
 //! its `state_5.sqlite` threads index at `~/.codex`, not in `sessions/`;
 //! Cursor's adapter wants the KV store file, not the directory).
 
+mod otel_logs;
 mod privacy_audit;
 pub mod render;
 pub mod scan;
@@ -158,6 +159,10 @@ pub enum Command {
     PrivacyAudit(privacy_audit::PrivacyAuditArgs),
     /// Mine every registered adapter into the local store (one-shot CDC).
     Import(ImportArgs),
+    /// Import a native binary OTLP logs request into the local store.
+    OtlpImport(otel_logs::OtlpImportArgs),
+    /// Export standard binary OTLP logs.
+    OtlpExport(otel_logs::OtlpExportArgs),
     /// Search the store's messages: text, semantic, or hybrid.
     Search(SearchArgs),
     /// Bucket the store's sessions by source, project, or day.
@@ -361,6 +366,8 @@ fn execute(cli: Cli, scan_sink: Option<&mut dyn FnMut(&str)>) -> RunOutcome {
         Command::Scan(args) => scan::scan(args, scan_sink),
         Command::PrivacyAudit(args) => privacy_audit::run(args),
         Command::Import(args) => import(args),
+        Command::OtlpImport(args) => otel_logs::import(args),
+        Command::OtlpExport(args) => otel_logs::export(args),
         Command::Search(args) => search(args),
         Command::Stats(args) => stats(args),
     }

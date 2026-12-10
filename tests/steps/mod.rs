@@ -18,6 +18,7 @@ pub mod leftblock_stub;
 pub mod message_origin_steps;
 pub mod metadata_steps;
 pub mod meter_steps;
+pub mod otel_steps;
 pub mod privacy_steps;
 pub mod role_steps;
 pub mod schema_steps;
@@ -40,6 +41,11 @@ use std::sync::Arc;
 
 #[derive(Debug, Default, World)]
 pub struct BotSpyWorld {
+    pub otel_source: Option<Session>,
+    pub otel_wire: Vec<u8>,
+    pub otel_native_matches: usize,
+    pub otel_store: Option<(tempfile::TempDir, botspy::Store)>,
+    pub otel_legacy_dir: Option<tempfile::TempDir>,
     pub store: SessionStore,
     /// Fixture adapters keyed by agent name as written in the features.
     pub adapters: BTreeMap<String, Arc<FixtureAdapter>>,
