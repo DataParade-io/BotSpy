@@ -321,44 +321,23 @@ impl Store {
         })
     }
 
-    /// Materialize one session out of the store: the serde JSON columns
-    /// rebuild the exact session the adapter produced. An unknown id is a
-    /// typed error, never a silent empty result.
-    pub fn open_session(&self, id: &str) -> Result<Session, StoreError> {
-        let session_json: Option<String> = self
-            .conn
+    /// Export the authoritative history as a binary OTLP logs request.
+    pub fn export_history(&self, id: &str) -> Result<Vec<u8>, StoreError> {
+        self.conn
             .query_row(
-                "SELECT session_json FROM sessions WHERE id = ?1",
+                "SELECT history_otlp FROM sessions WHERE id = ?1",
                 params![id],
                 |row| row.get(0),
             )
             .optional()
-            .map_err(sqlite_error("read session row"))?;
-        let Some(session_json) = session_json else {
-            return Err(StoreError::UnknownSession { id: id.to_string() });
-        };
-        let mut session: Session =
-            serde_json::from_str(&session_json).map_err(|err| StoreError::Sqlite {
-                context: format!("deserialize session {id}"),
-                source: rusqlite::Error::ToSqlConversionFailure(Box::new(err)),
-            })?;
-        let message_jsons: Vec<String> = self
-            .conn
-            .prepare("SELECT message_json FROM messages WHERE session_id = ?1 ORDER BY ordinal")
-            .map_err(sqlite_error("read messages"))?
-            .query_map(params![id], |row| row.get(0))
-            .map_err(sqlite_error("read messages"))?
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(sqlite_error("read messages"))?;
-        for message_json in message_jsons {
-            let message: crate::schema::Message =
-                serde_json::from_str(&message_json).map_err(|err| StoreError::Sqlite {
-                    context: format!("deserialize message of session {id}"),
-                    source: rusqlite::Error::ToSqlConversionFailure(Box::new(err)),
-                })?;
-            session.messages.push(message);
-        }
-        Ok(session)
+            .map_err(sqlite_error("read history record"))?
+            .ok_or_else(|| StoreError::UnknownSession { id: id.to_string() })
+    }
+
+    /// Rebuild one complete session from its authoritative OTel record.
+    pub fn open_session(&self, id: &str) -> Result<Session, StoreError> {
+        crate::otel::decode_history(&self.export_history(id)?)
+            .map_err(|source| StoreError::History { source })
     }
 }
 

@@ -198,6 +198,26 @@ botspy import --source claude_code --no-embed --db ./history.db
 botspy import --source claude_code --dry-run --db ./history.db
 ```
 
+### `otlp-import` and `otlp-export`
+
+Import a binary OTLP `ExportLogsServiceRequest` from a local file.
+The store preserves native logs including resource, scope, and trace
+context. Repeating the same request bytes leaves the store unchanged.
+The import report identifies Claude Code tool results that match an
+existing transcript by source, session ID, and tool call ID. Native
+events remain available for export, including those without a match.
+
+Export all stored logs or a single reconstructed session to a new file.
+
+```bash
+botspy otlp-import ./captured-logs.pb --db ./history.db
+botspy otlp-export ./combined-logs.pb --db ./history.db
+botspy otlp-export ./one-session.pb --session synth-session --db ./history.db
+```
+
+These commands operate on files. Native logs do not create transcript
+messages or modify existing session usage totals.
+
 ### `search <query>`
 
 Search the local store, not the live adapters. Flags: `--db <path>`,

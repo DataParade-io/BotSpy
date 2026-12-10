@@ -478,3 +478,8 @@
     include_str!("../../features/01_structure/unified_history.feature"),
     "\n```\n"
 )]
+
+/// OpenTelemetry representation and history preservation.
+pub mod otel_history {
+    #![doc = include_str!("../../features/01_structure/13_otel_history.feature")]
+}

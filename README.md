@@ -4,7 +4,7 @@ Pop open the conversation history of your coding agents.
 
 BotSpy reads the on-disk session histories of **Claude Code, Cursor,
 Codex, Grok Bot, and Antigravity** — locally, and read-only. One
-adapter per agent, one normalized schema, one local SQLite store with
+adapter per agent, one shared session view, one local SQLite store with
 full-text and semantic search. Everything stays on your machine: no
 server or telemetry. BotSpy does not edit conversation records. SQLite
 may create or update shared-memory sidecars while reading live databases.
@@ -35,15 +35,16 @@ files read-only and shows you the results.
   source file, line, or row. Records an adapter does not know are
   skipped and counted, never fatal.
 - **One local store.** One SQLite database at `~/.botspy/store.db`
-  (WAL mode) holds sessions, messages, parts, a full-text index (FTS5),
-  and a vector index (sqlite-vec, with embeddings from
+  (WAL mode) holds canonical OpenTelemetry history records and query views,
+  a full-text index (FTS5), and a vector index (sqlite-vec, with embeddings from
   all-MiniLM-L6-v2 computed on your CPU).
 - **Search three ways.** Full-text search, semantic search, or the
   hybrid fusion of both.
 - **One command line over all agents.** `botspy sources`, `doctor`,
   `sessions`, `show`, `snapshot`, `scan`, `import`, `search`, and
   `stats` — a thin shell over the library; every verb is one library
-  call plus rendering.
+  call plus rendering. `otlp-import` and `otlp-export` exchange binary
+  OpenTelemetry logs through local files.
 - **Sensitive-data visibility.** BotSpy never hides where session
   content lives. Every architecture diagram marks the sensitive places,
   and [`docs/sensitive-data.md`](https://github.com/DataParade-io/BotSpy/blob/develop/docs/sensitive-data.md)

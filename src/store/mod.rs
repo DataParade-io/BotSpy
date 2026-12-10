@@ -12,6 +12,7 @@ pub mod embed;
 pub mod embed_minilm;
 pub mod ingest;
 pub mod migrations;
+pub mod otel_logs;
 pub mod query;
 pub mod text;
 pub mod vector;
@@ -43,6 +44,8 @@ pub enum StoreError {
         context: String,
         source: rusqlite::Error,
     },
+    /// A canonical history record failed encoding or decoding.
+    History { source: crate::otel::HistoryError },
     /// The store file was written by an incompatible schema version.
     SchemaVersion { found: i64, expected: i64 },
     /// No BOTSPY_HOME and no $HOME to derive the default store path from.
@@ -52,6 +55,8 @@ pub enum StoreError {
     /// The store already holds embeddings from another model; mixing
     /// models would make vectors incomparable, so the ingest is refused.
     EmbeddingModelMismatch { stored: String, attempted: String },
+    /// Rebuilding an existing vector index requires the recorded model.
+    RebuildNeedsEmbedder { model: String },
     /// The embedder failed while the store was embedding texts.
     Embed {
         source: crate::store::embed::EmbedError,
@@ -72,6 +77,7 @@ impl fmt::Display for StoreError {
             StoreError::Sqlite { context, source } => {
                 write!(f, "store error ({context}): {source}")
             }
+            StoreError::History { source } => write!(f, "store history: {source}"),
             StoreError::SchemaVersion { found, expected } => write!(
                 f,
                 "store schema version {found} is not supported (expected {expected})"
@@ -86,6 +92,12 @@ impl fmt::Display for StoreError {
                  {attempted:?} would mix models, which is refused"
             ),
             StoreError::Embed { source } => write!(f, "embedding failed: {source}"),
+            StoreError::RebuildNeedsEmbedder { model } => {
+                write!(
+                    f,
+                    "rebuilding the vector index requires embedding model {model:?}"
+                )
+            }
         }
     }
 }
@@ -95,6 +107,7 @@ impl std::error::Error for StoreError {
         match self {
             StoreError::Io { source, .. } => Some(source),
             StoreError::Sqlite { source, .. } => Some(source),
+            StoreError::History { source } => Some(source),
             _ => None,
         }
     }
@@ -288,6 +301,78 @@ impl Store {
         query::Query::new(self)
     }
 
+    /// Rebuild the query projections from canonical history records.
+    ///
+    /// Existing vectors require the matching embedder. A failure rolls back
+    /// the entire rebuild, retaining the previous indexes.
+    pub fn rebuild_history_indexes(&self) -> Result<(), StoreError> {
+        let tx = rusqlite::Transaction::new_unchecked(
+            &self.conn,
+            rusqlite::TransactionBehavior::Immediate,
+        )
+        .map_err(sqlite_error("begin history index rebuild"))?;
+        let embedder = self.embedder.as_deref();
+        if let Some(embedder) = embedder {
+            check_embedding_model(&tx, embedder)?;
+        } else if let Some(model) = stored_embedding_model(&tx)? {
+            let has_vectors: bool = tx
+                .query_row(
+                    "SELECT EXISTS (SELECT 1 FROM message_vec_rows)",
+                    [],
+                    |row| row.get(0),
+                )
+                .map_err(sqlite_error("check existing vectors"))?;
+            if has_vectors {
+                return Err(StoreError::RebuildNeedsEmbedder { model });
+            }
+        }
+        tx.execute_batch("DELETE FROM message_fts; DELETE FROM messages;")
+            .map_err(sqlite_error("clear history projections"))?;
+        {
+            let mut next = tx
+                .prepare(
+                    "SELECT id, history_otlp FROM sessions
+                     WHERE id >= COALESCE(?1, '') AND id IS NOT ?1 ORDER BY id LIMIT 1",
+                )
+                .map_err(sqlite_error("read canonical histories"))?;
+            let mut previous: Option<String> = None;
+            loop {
+                let row: Option<(String, Vec<u8>)> = next
+                    .query_row(params![previous], |row| Ok((row.get(0)?, row.get(1)?)))
+                    .optional()
+                    .map_err(sqlite_error("read canonical history"))?;
+                let Some((id, bytes)) = row else { break };
+                let session = crate::otel::decode_history(&bytes)
+                    .map_err(|source| StoreError::History { source })?;
+                if session.id != id {
+                    return Err(StoreError::History {
+                        source: crate::otel::HistoryError::InvalidSnapshot(
+                            "session ID disagrees with its store key",
+                        ),
+                    });
+                }
+                tx.execute(
+                    "UPDATE sessions SET agent = ?2, project_id = ?3, started_at = ?4,
+                     last_activity_at = ?5, message_count = ?6, content_hash = ?7 WHERE id = ?1",
+                    params![
+                        id,
+                        agent_code(&session.agent),
+                        session.project_id,
+                        session.started_at,
+                        session.last_activity_at,
+                        session.messages.len() as i64,
+                        session_content_hash(&session)?,
+                    ],
+                )
+                .map_err(sqlite_error("rebuild session projection"))?;
+                write_message_projections(&tx, &session, embedder)?;
+                previous = Some(id);
+            }
+        }
+        tx.commit()
+            .map_err(sqlite_error("commit history index rebuild"))
+    }
+
     /// Write sessions into the store, replacing any earlier rows for the
     /// same session id. One transaction per call.
     pub fn ingest_sessions(
@@ -365,7 +450,7 @@ fn session_content_hash(session: &Session) -> Result<String, StoreError> {
 }
 
 /// Write one session and its messages and parts (the caller is inside a
-/// transaction): projected filter columns plus the lossless JSON columns.
+/// transaction): the authoritative OTLP record plus query projections.
 /// With an embedder configured, the session's text parts are also
 /// embedded into the vector index (the old index rows for the session are
 /// removed either way, so re-ingest never leaves stale vectors).
@@ -374,12 +459,8 @@ fn upsert_session(
     session: &Session,
     embedder: Option<&dyn crate::store::embed::Embedder>,
 ) -> Result<(), StoreError> {
-    let mut stripped = session.clone();
-    stripped.messages.clear();
-    let session_json = serde_json::to_string(&stripped).map_err(|err| StoreError::Sqlite {
-        context: format!("serialize session {}", session.id),
-        source: rusqlite::Error::ToSqlConversionFailure(Box::new(err)),
-    })?;
+    let history_otlp =
+        crate::otel::encode_history(session).map_err(|source| StoreError::History { source })?;
     let content_hash = session_content_hash(session)?;
     tx.execute(
         "DELETE FROM message_fts WHERE session_id = ?1",
@@ -390,7 +471,7 @@ fn upsert_session(
         .map_err(sqlite_error("replace session"))?;
     tx.execute(
         "INSERT INTO sessions (id, agent, project_id, started_at, last_activity_at, \
-         message_count, content_hash, session_json) \
+         message_count, content_hash, history_otlp) \
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
         params![
             session.id,
@@ -400,10 +481,18 @@ fn upsert_session(
             session.last_activity_at,
             session.messages.len() as i64,
             content_hash,
-            session_json,
+            history_otlp,
         ],
     )
     .map_err(sqlite_error("insert session"))?;
+    write_message_projections(tx, session, embedder)
+}
+
+fn write_message_projections(
+    tx: &Connection,
+    session: &Session,
+    embedder: Option<&dyn crate::store::embed::Embedder>,
+) -> Result<(), StoreError> {
     for (ordinal, message) in session.messages.iter().enumerate() {
         insert_message(tx, &session.id, ordinal as i64, message)?;
     }

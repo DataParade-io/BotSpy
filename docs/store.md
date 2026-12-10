@@ -23,7 +23,7 @@ the store by hand.
 3. It sets `foreign_keys` to `ON`.
 4. It sets the busy timeout to 5000 ms.
 5. It runs the migrations. The `meta` table holds the schema version.
-   The current version is 2.
+   The current version is 3.
 6. It registers sqlite-vec once per process, through
    `sqlite3_auto_extension`. The bundled SQLite ships with FTS5.
 
@@ -34,12 +34,13 @@ lets a reader query the store while ingest commits a transaction.
 
 | Table | Content |
 | --- | --- |
-| `sessions` | One row per session: id, agent, project, started and last-activity times, message count, content hash, and the full session JSON. |
-| `messages` | One row per message: session id, ordinal, role, timestamp, and the full message JSON. The primary key is (session id, ordinal). |
+| `sessions` | One row per session: id, agent, project, started and last-activity times, message count, content hash, and an authoritative binary OTLP history record. |
+| `messages` | One row per message: session id, ordinal, role, timestamp, and a rebuildable message JSON projection. The primary key is (session id, ordinal). |
 | `parts` | One row per part: kind and text. The text is plaintext. |
 | `message_fts` | An FTS5 index over the part text. The index is plaintext. |
 | `message_vec_rows` | Maps each vector row id to its session, message, and part. |
 | `message_vec` | A vec0 virtual table with the embeddings. Cosine is the distance metric. The table is made lazily, on the first embed. |
+| `native_otlp_logs` | Original binary OTLP log requests, keyed by a digest of the request. |
 | `meta` | The schema version and the embedding model id. |
 
 Migrations:
@@ -49,6 +50,11 @@ Migrations:
 - Version 2 makes `message_vec_rows` and its index. The vec0 table is
   made on the first embed, because its dimension comes from the
   embedder.
+- Version 3 encodes old sessions and messages as standard OTLP logs in one
+  transaction. The conversion reads only the database. The existing
+  message and search projections stay usable, and native log imports have
+  their own table. Back up the database before opening it with v3 if you
+  need to return to an earlier BotSpy release.
 
 Deletes cascade: a deleted session deletes its messages; a deleted
 message deletes its parts. The FTS rows go with the session.
@@ -65,8 +71,8 @@ message deletes its parts. The FTS rows go with the session.
 5. The first report wins when two sources give the same session
    (agent, id, project).
 6. `upsert_session` deletes the old FTS rows, then deletes the session
-   and its children. It then writes the projected columns, the JSON
-   columns, and the parts.
+   and its children. It then writes the session’s OTLP record and the
+   query projections.
 7. Parts with text also write a row into `message_fts`.
 8. If an embedder is set, the vectors are deleted and made again for
    the text parts. The embedded part kinds are: Text, Thinking,
@@ -97,9 +103,12 @@ retained. A missing source can still prune its selected agent's rows.
 
 ## How a session comes back
 
-`Store::open_session` reads the `session_json` column and the
-`message_json` columns, in ordinal order. It builds the same `Session`
-value that the adapter gave to ingest. Nothing is lost.
+`Store::open_session` decodes the canonical OTLP record. The ordered
+message array in its body preserves source order. Existing message,
+full-text and vector queries use projections. The library can rebuild
+them from the canonical records with `Store::rebuild_history_indexes`.
+Vector rebuilds require the matching embedder when an index exists.
+See [the OTel mapping](otel-mapping.md) for payload details.
 
 ## How queries work
 
